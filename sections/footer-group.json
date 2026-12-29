@@ -32,7 +32,9 @@
           "type": "menu",
           "settings": {
             "heading": "About",
-            "link_1_label": "About Oldboy"
+            "link_1_label": "About Oldboy",
+            "link_2_label": "Instagram",
+            "link_2_url": "#"
           }
         },
         "legal": {

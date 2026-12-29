@@ -7,10 +7,10 @@
       {{
         settings.logo
         | image_url: width: 800
-        | image_tag: loading: 'eager', widths: '200, 400, 800', sizes: '(min-width: 990px) 372px, 180px', alt: shop.name
+        | image_tag: loading: 'eager', widths: '200, 400, 800', sizes: '(min-width: 990px) 279px, 180px', alt: shop.name
       }}
     {%- else -%}
-      <img src="{{ 'logo-wordmark.svg' | asset_url }}" alt="Oldboy Goods" width="372" height="50" loading="eager">
+      <img src="{{ 'logo-wordmark.svg' | asset_url }}" alt="Oldboy Goods" width="279" height="35" loading="eager">
     {%- endif -%}
   </a>
 
@@ -64,11 +64,11 @@
       "type": "range",
       "id": "logo_width",
       "label": "Logo width (desktop)",
-      "min": 160,
-      "max": 480,
+      "min": 159,
+      "max": 479,
       "step": 4,
       "unit": "px",
-      "default": 372
+      "default": 279
     },
     {
       "type": "range",

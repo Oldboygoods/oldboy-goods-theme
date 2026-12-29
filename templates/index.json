@@ -2,41 +2,126 @@
   "sections": {
     "hero": {
       "type": "hero",
-      "settings": { "alt": "Oldboy Goods", "ratio": "1920 / 808", "ratio_mobile": "4 / 5" }
+      "settings": {
+        "alt": "Vintage candle holder on a wooden table",
+        "heading": "New arrivals",
+        "heading_link": "shopify://collections/arrivals",
+        "tagline_1": "A new generation\nof vintage",
+        "tagline_2": "A new generation\nof vintage",
+        "tagline_3": "A new generation\nof vintage",
+        "ratio_mobile": "4 / 5"
+      }
     },
     "arrivals": {
       "type": "product-row",
-      "settings": { "heading": "Arrivals", "heading_size": "h1", "collection": "arrivals", "all_products": false, "columns": 5, "link_label": "", "hide_sold": true, "rule": false, "compact": false }
+      "settings": {
+        "heading": "",
+        "heading_size": "h1",
+        "collection": "arrivals",
+        "all_products": false,
+        "columns": 4,
+        "link_label": "",
+        "hide_sold": true,
+        "rule": false,
+        "compact": true
+      }
     },
     "categories": {
       "type": "category-links",
       "blocks": {
-        "furniture": { "type": "link", "settings": { "collection": "furniture", "label": "Furniture" } },
-        "lighting": { "type": "link", "settings": { "collection": "lighting", "label": "Lighting" } },
-        "objects": { "type": "link", "settings": { "collection": "objects", "label": "Objects" } }
+        "furniture": {
+          "type": "link",
+          "settings": {
+            "collection": "furniture",
+            "label": "Furniture"
+          }
+        },
+        "lighting": {
+          "type": "link",
+          "settings": {
+            "collection": "lighting",
+            "label": "Lighting"
+          }
+        },
+        "objects": {
+          "type": "link",
+          "settings": {
+            "collection": "objects",
+            "label": "Objects"
+          }
+        }
       },
-      "block_order": ["furniture", "lighting", "objects"]
+      "block_order": [
+        "furniture",
+        "lighting",
+        "objects"
+      ],
+      "disabled": true
     },
     "our-pick": {
       "type": "featured-product",
-      "settings": { "eyebrow": "Our Pick", "collection": "our-pick", "words": 50, "link_label": "View item" }
+      "settings": {
+        "eyebrow": "Our Pick",
+        "collection": "our-pick",
+        "words": 50,
+        "link_label": "View item"
+      },
+      "disabled": true
     },
     "newsletter": {
       "type": "newsletter",
-      "settings": { "heading": "Be the first to know about drops" }
+      "settings": {
+        "heading": "Be the first to know about drops"
+      }
     },
     "furniture": {
       "type": "product-row",
-      "settings": { "heading": "Furniture", "heading_size": "h1", "collection": "furniture", "columns": 3, "link_label": "All furniture", "hide_sold": true, "rule": false, "compact": false }
+      "settings": {
+        "heading": "Furniture",
+        "heading_size": "h1",
+        "collection": "furniture",
+        "columns": 4,
+        "link_label": "All furniture",
+        "hide_sold": true,
+        "rule": false,
+        "compact": false
+      }
     },
     "lighting": {
       "type": "product-row",
-      "settings": { "heading": "Lighting", "heading_size": "h1", "collection": "lighting", "columns": 5, "link_label": "All lighting", "hide_sold": true, "rule": false, "compact": false }
+      "settings": {
+        "heading": "Lighting",
+        "heading_size": "h1",
+        "collection": "lighting",
+        "columns": 4,
+        "link_label": "All lighting",
+        "hide_sold": true,
+        "rule": false,
+        "compact": false
+      }
     },
     "objects": {
       "type": "product-row",
-      "settings": { "heading": "Objects", "heading_size": "h1", "collection": "objects", "columns": 4, "link_label": "All objects", "hide_sold": true, "rule": false, "compact": false }
+      "settings": {
+        "heading": "Objects",
+        "heading_size": "h1",
+        "collection": "objects",
+        "columns": 4,
+        "link_label": "All objects",
+        "hide_sold": true,
+        "rule": false,
+        "compact": false
+      }
     }
   },
-  "order": ["hero", "arrivals", "categories", "our-pick", "newsletter", "furniture", "lighting", "objects"]
+  "order": [
+    "hero",
+    "arrivals",
+    "newsletter",
+    "furniture",
+    "lighting",
+    "objects",
+    "categories",
+    "our-pick"
+  ]
 }

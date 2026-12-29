@@ -1,10 +1,32 @@
+{%- comment -%}
+  Split hero (Figma "Website design" homepage, Frame 81): text panel on the left with
+  taglines and a big heading on the bottom edge, photo filling the right half.
+  On the homepage the header sits over it. On phones it stacks: photo, then heading.
+{%- endcomment -%}
 {%- liquid
   assign image = section.settings.image
   assign image_mobile = section.settings.image_mobile | default: image
 -%}
-<section class="hero" style="--hero-ratio: {{ section.settings.ratio }}; --hero-ratio-mobile: {{ section.settings.ratio_mobile }};">
-  {%- if section.settings.link != blank -%}<a href="{{ section.settings.link }}" aria-label="{{ section.settings.alt | escape }}">{%- endif -%}
-  <div class="hero__media">
+<section class="hero-split" style="--hero-ratio-mobile: {{ section.settings.ratio_mobile }};">
+  <div class="hero-split__text">
+    {%- if section.settings.tagline_1 != blank -%}
+      <p class="hero-split__tag hero-split__tag--1 link">{{ section.settings.tagline_1 | escape | newline_to_br }}</p>
+    {%- endif -%}
+    {%- if section.settings.tagline_2 != blank -%}
+      <p class="hero-split__tag hero-split__tag--2 link">{{ section.settings.tagline_2 | escape | newline_to_br }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="hero-split__heading h1">
+        {%- if section.settings.heading_link != blank -%}
+          <a href="{{ section.settings.heading_link }}">{{ section.settings.heading | escape }}</a>
+        {%- else -%}
+          {{ section.settings.heading | escape }}
+        {%- endif -%}
+      </h2>
+    {%- endif -%}
+  </div>
+
+  <div class="hero-split__media">
     {%- if image != blank -%}
       <picture>
         {%- if section.settings.image_mobile != blank -%}
@@ -12,46 +34,41 @@
         {%- endif -%}
         {{
           image
-          | image_url: width: 3840
+          | image_url: width: 2400
           | image_tag:
             loading: 'eager',
             fetchpriority: 'high',
-            widths: '750, 1100, 1500, 1920, 2400, 3000, 3840',
-            sizes: '100vw',
+            widths: '750, 1100, 1500, 1920, 2400',
+            sizes: '(min-width: 750px) 50vw, 100vw',
             alt: section.settings.alt,
             style: image.presentation.focal_point | prepend: 'object-position: '
         }}
       </picture>
     {%- else -%}
-      <div class="hero__placeholder">{{ 'lifestyle-1' | placeholder_svg_tag }}</div>
+      <img src="{{ 'hero-default.jpg' | asset_url }}" alt="{{ section.settings.alt | escape }}" width="1024" height="1536" loading="eager" fetchpriority="high">
+    {%- endif -%}
+    {%- if section.settings.tagline_3 != blank -%}
+      <p class="hero-split__tag hero-split__tag--3 link">{{ section.settings.tagline_3 | escape | newline_to_br }}</p>
     {%- endif -%}
   </div>
-  {%- if section.settings.link != blank -%}</a>{%- endif -%}
 </section>
 
 {% schema %}
 {
-  "name": "Hero image",
+  "name": "Hero",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Image" },
-    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)", "info": "Use a portrait crop for phones. Leave empty to reuse the main image." },
-    { "type": "text", "id": "alt", "label": "Image description (for screen readers)", "default": "Oldboy Goods" },
-    { "type": "url", "id": "link", "label": "Link (optional)" },
-    {
-      "type": "select",
-      "id": "ratio",
-      "label": "Desktop shape",
-      "options": [
-        { "value": "1920 / 808", "label": "Wide (as designed)" },
-        { "value": "16 / 9", "label": "16:9" },
-        { "value": "3 / 2", "label": "3:2" }
-      ],
-      "default": "1920 / 808"
-    },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Fills the right half on desktop. Portrait photos work best. Until you pick one, the candle-holder photo from the design is shown." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)", "info": "Leave empty to reuse the main image." },
+    { "type": "text", "id": "alt", "label": "Image description (for screen readers)", "default": "Vintage candle holder on a wooden table" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "New arrivals" },
+    { "type": "url", "id": "heading_link", "label": "Heading link (optional)" },
+    { "type": "textarea", "id": "tagline_1", "label": "Tagline (left)", "default": "A new generation\nof vintage" },
+    { "type": "textarea", "id": "tagline_2", "label": "Tagline (middle)", "default": "A new generation\nof vintage", "info": "Desktop only." },
+    { "type": "textarea", "id": "tagline_3", "label": "Tagline (over the photo)", "default": "A new generation\nof vintage", "info": "Desktop only." },
     {
       "type": "select",
       "id": "ratio_mobile",
-      "label": "Mobile shape",
+      "label": "Mobile photo shape",
       "options": [
         { "value": "4 / 5", "label": "Portrait 4:5" },
         { "value": "1 / 1", "label": "Square" },
@@ -60,6 +77,6 @@
       "default": "4 / 5"
     }
   ],
-  "presets": [{ "name": "Hero image" }]
+  "presets": [{ "name": "Hero" }]
 }
 {% endschema %}

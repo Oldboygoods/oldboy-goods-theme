@@ -14,14 +14,16 @@
   assign sizes = '(min-width: 750px) ' | append: card_width | append: 'vw, 72vw'
 -%}
 <section class="product-row{% if section.settings.compact %} product-row--compact{% endif %}{% if section.settings.rule %} rule-top{% endif %}" style="--cols: {{ limit }};">
+  {%- if section.settings.heading != blank or section.settings.link_label != blank -%}
   <div class="product-row__head">
     {%- if section.settings.heading != blank -%}
       <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
     {%- endif -%}
     {%- if section.settings.link_label != blank and collection_url != blank -%}
-      <a class="link link-underline" href="{{ collection_url }}">{{ section.settings.link_label | escape }}</a>
+      <a class="link-l link-underline" href="{{ collection_url }}">{{ section.settings.link_label | escape }}</a>
     {%- endif -%}
   </div>
+  {%- endif -%}
 
   {%- if product_count > 0 -%}
     <div class="product-row__grid">
@@ -39,7 +41,7 @@
           <div class="card__media">{{ 'product-' | append: i | placeholder_svg_tag }}</div>
           <div class="card__info">
             <p class="card__title h5">Choose a collection in the theme editor</p>
-            <p class="card__price body">£—</p>
+            <p class="card__price h6">£—</p>
           </div>
         </div>
       {%- endfor -%}
@@ -69,7 +71,7 @@
     { "type": "text", "id": "link_label", "label": "Link label", "info": "Shown top right, links to the collection. Leave empty to hide." },
     { "type": "checkbox", "id": "hide_sold", "label": "Hide sold pieces", "default": true },
     { "type": "checkbox", "id": "rule", "label": "Line above section", "default": false },
-    { "type": "checkbox", "id": "compact", "label": "Less vertical space", "default": false }
+    { "type": "checkbox", "id": "compact", "label": "Less vertical space", "default": false, "info": "Use for the row straight under the hero." }
   ],
   "presets": [{ "name": "Product row" }]
 }
