@@ -131,7 +131,7 @@
             <span class="tagline-l">Details and dimensions</span>
             {% render 'icon-chevron' %}
           </summary>
-          <div class="accordion__body body">
+          <div class="accordion__body small">
             {%- if product.description != blank -%}
               <div class="rte">{{ product.description }}</div>
             {%- endif -%}
@@ -155,7 +155,7 @@
             <span class="tagline-l">Shipping</span>
             {% render 'icon-chevron' %}
           </summary>
-          <div class="accordion__body body rte">
+          <div class="accordion__body small rte">
             {%- if is_furniture -%}
               {{ section.settings.shipping_furniture }}
             {%- else -%}
@@ -170,7 +170,7 @@
               <span class="tagline-l">FAQs</span>
               {% render 'icon-chevron' %}
             </summary>
-            <div class="accordion__body body rte">
+            <div class="accordion__body small rte">
               {%- if section.settings.faq_text != blank -%}
                 {{ section.settings.faq_text }}
               {%- else -%}
@@ -185,7 +185,7 @@
             <span class="tagline-l">Contact</span>
             {% render 'icon-chevron' %}
           </summary>
-          <div class="accordion__body body rte">
+          <div class="accordion__body small rte">
             {{ section.settings.contact_text }}
           </div>
         </details>

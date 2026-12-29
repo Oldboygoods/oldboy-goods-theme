@@ -439,7 +439,6 @@ body.menu-open, body.drawer-open, body.popup-open { overflow: hidden; }
 .product-info__error:empty { display: none; }
 
 .accordion { border-top: 0.5px solid var(--c-line); }
-.accordion:last-child { border-bottom: 0.5px solid var(--c-line); }
 .accordion summary {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 24px 0; cursor: pointer; list-style: none;
